@@ -1,0 +1,17 @@
+app = "seu-nome-de-app-unico-aqui" # MUDE ESTE NOME PARA ALGO ÚNICO
+primary_region = "gru" # Região próxima, se relevante
+
+[build]
+  builder = "heroku/buildpacks:20"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 1 # Garante que o app esteja sempre ativo
+
+[[vm]]
+  cpu_kind = "shared"
+  size = "shared-cpu-1x"
+  memory = "256mb"
